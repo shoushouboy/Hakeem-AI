@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hakeem AI — Studio de Projets Rentables (Réalités Africaines)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #090e1a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --green: #16a34a;
+      --cyan: #0ea5e9;
+      --border: #26344f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container {
+      width: min(1220px, 94%);
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 2rem 0 1.4rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), rgba(11, 17, 32, 0));
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 0.7rem;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.7rem);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 0.45rem;
+      max-width: 780px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 1.4rem;
+      padding: 1.6rem 0 2.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.85rem;
+      color: #fef3c7;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin-top: 0.8rem;
+      margin-bottom: 0.3rem;
+    }
+
+    label:first-child {
+      margin-top: 0;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.68rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.93rem;
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 540px) {
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    button,
+    .btn-wa {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active,
+    .btn-wa:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 1.1rem;
+      padding: 0.85rem 1rem;
+      background: var(--accent);
+      color: #090e1a;
+      font-size: 0.98rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      padding: 0.48rem 0.78rem;
+      background: #253352;
+      color: var(--text);
+      font-size: 0.83rem;
+    }
+
+    .btn-secondary:hover {
+      background: #304269;
+    }
+
+    .btn-wa {
+      padding: 0.48rem 0.82rem;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.83rem;
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-top h2 {
+      margin-bottom: 0;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .project-item {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .project-item h3 {
+      color: #fbbf24;
+      font-size: 1.03rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .project-item ul {
+      padding-left: 1.2rem;
+      margin-top: 0.25rem;
+    }
+
+    .project-item li {
+      margin-bottom: 0.25rem;
+      color: #e2e8f0;
+      font-size: 0.92rem;
+    }
+
+    .project-item p {
+      font-size: 0.93rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .prompt-area {
+      min-height: 170px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: #cbd5e1;
+      resize: vertical;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-top: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem;
+    }
+
+    .kpi .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .kpi .value {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #fbbf24;
+      margin-top: 0.2rem;
+    }
+
+    .cycle-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.9rem;
+      font-size: 0.86rem;
+    }
+
+    .cycle-table th,
+    .cycle-table td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.6rem;
+      text-align: left;
+    }
+
+    .cycle-table th {
+      background: var(--surface-2);
+      color: #cbd5e1;
+    }
+
+    .status-msg {
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+      color: #38bdf8;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 0 0 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="badge">Hakeem AI • Réalités Africaines • Logique Bâtisseurs (Dangote, Adenuga, Masiyiwa)</span>
+      <h1>Hakeem AI Studio</h1>
+      <p class="subtitle">
+        Génère des projets rentables adaptés au terrain (Mobile Money, WhatsApp, data maîtrisée),
+        crée ton <strong>System Prompt sur mesure</strong> et simule ta <strong>rentabilité & réinvestissement</strong>.
+      </p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- COLONNE GAUCHE : PARAMÈTRES & API -->
+    <div>
+      <section class="card">
+        <h2>1. Profil & Paramètres Terrain</h2>
+        <form id="hakeemForm">
+          <div class="row-2">
+            <div>
+              <label for="budget">Budget de départ (FCFA)</label>
+              <input id="budget" type="number" min="0" step="500" value="0" required />
+            </div>
+            <div>
+              <label for="currency">Devise affichée</label>
+              <select id="currency">
+                <option value="FCFA" selected>FCFA</option>
+                <option value="$">$</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="hours">Temps disponible / semaine</label>
+          <select id="hours">
+            <option value="5 à 7h / semaine">5 à 7h / semaine</option>
+            <option value="8 à 12h / semaine" selected>8 à 12h / semaine</option>
+            <option value="15h+ / semaine">15h+ / semaine</option>
+          </select>
+
+          <label for="skills">Compétences & outils</label>
+          <input
+            id="skills"
+            type="text"
+            value="Smartphone, WhatsApp, design d'affiches, création web/outils, pédagogie"
+            required
+          />
+
+          <label for="zone">Zone & réalités locales</label>
+          <input
+            id="zone"
+            type="text"
+            value="Lomé / Afrique de l'Ouest (Mobile Money, espèces, WhatsApp, data contrôlée)"
+            required
+          />
+
+          <label for="model">Modèle stratégique bâtisseur</label>
+          <select id="model">
+            <option value="dangote" selected>Dangote : besoin essentiel, maîtrise des coûts & réinvestissement</option>
+            <option value="adenuga">Adenuga : volume, accessibilité & offre répétable</option>
+            <option value="masiyiwa">Masiyiwa : résilience terrain & utilité immédiate</option>
+          </select>
+
+          <label for="apiKey">Clé API Gemini (optionnelle — 0 FCFA sans clé)</label>
+          <input
+            id="apiKey"
+            type="password"
+            placeholder="Colle ta clé API Gemini ici pour une génération IA en direct..."
+          />
+          <p class="hint">
+            Sans clé API, Hakeem AI utilise son moteur local instantané. Avec une clé API, il interroge Gemini directement depuis ton navigateur.
+          </p>
+
+          <button type="submit" class="btn-primary">Générer Projets + Prompt + Simulation</button>
+          <p id="statusMsg" class="status-msg"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-top">
+          <h2>2. System Prompt Personnalisé</h2>
+          <button id="copyPromptBtn" type="button" class="btn-secondary">Copier le Prompt</button>
+        </div>
+        <p class="hint" style="margin-bottom: 0.6rem;">
+          Prêt à coller dans n'importe quelle IA pour garder ce cadre exact.
+        </p>
+        <textarea id="customPromptBox" class="prompt-area" readonly></textarea>
+      </section>
+    </div>
+
+    <!-- COLONNE DROITE : PROJETS & CALCULATEUR -->
+    <div>
+      <section class="card">
+        <div class="card-top">
+          <h2>3. Projets & Plans d'Action (Jour 1 à Jour 7)</h2>
+          <div class="btn-group">
+            <button id="copyPlanBtn" type="button" class="btn-secondary">Copier les Plans</button>
+            <a id="waShareBtn" href="#" target="_blank" rel="noopener" class="btn-wa">Partager WhatsApp</a>
+          </div>
+        </div>
+        <div id="projectsOutput" class="box"></div>
+      </section>
+
+      <section class="card">
+        <h2>4. Calculateur de Rentabilité & Réinvestissement</h2>
+        <div class="row-2">
+          <div>
+            <label for="unitPrice">Prix moyen par vente / offre</label>
+            <input id="unitPrice" type="number" min="100" step="100" value="3500" />
+          </div>
+          <div>
+            <label for="salesPerCycle">Ventes estimées par cycle (ex: 2 semaines)</label>
+            <input id="salesPerCycle" type="number" min="1" step="1" value="8" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="cycleCost">Coûts variables par cycle (data, outils, transport)</label>
+            <input id="cycleCost" type="number" min="0" step="100" value="2500" />
+          </div>
+          <div>
+            <label for="reinvestPct">% du bénéfice réinvesti (logique bâtisseur)</label>
+            <input id="reinvestPct" type="number" min="0" max="100" step="5" value="50" />
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="label">Revenu brut / cycle</div>
+            <div id="kpiRevenue" class="value">0 FCFA</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Bénéfice net / cycle</div>
+            <div id="kpiProfit" class="value">0 FCFA</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Réinvestissement / cycle</div>
+            <div id="kpiReinvest" class="value">0 FCFA</div>
+          </div>
+        </div>
+
+        <table class="cycle-table">
+          <thead>
+            <tr>
+              <th>Cycle</th>
+              <th>Bénéfice net</th>
+              <th>Réinvesti (croissance)</th>
+              <th>Poche / Trésorerie</th>
+            </tr>
+          </thead>
+          <tbody id="cycleTableBody"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Hakeem AI — Démarrer petit, maîtriser les coûts, encaisser vite, réinvestir avec méthode.
+  </footer>
+
+  <script>
+    const form = document.getElementById("hakeemForm");
+    const projectsOutput = document.getElementById("projectsOutput");
+    const customPromptBox = document.getElementById("customPromptBox");
+    const statusMsg = document.getElementById("statusMsg");
+    const copyPromptBtn = document.getElementById("copyPromptBtn");
+    const copyPlanBtn = document.getElementById("copyPlanBtn");
+    const waShareBtn = document.getElementById("waShareBtn");
+
+    const unitPriceInput = document.getElementById("unitPrice");
+    const salesPerCycleInput = document.getElementById("salesPerCycle");
+    const cycleCostInput = document.getElementById("cycleCost");
+    const reinvestPctInput = document.getElementById("reinvestPct");
+
+    const kpiRevenue = document.getElementById("kpiRevenue");
+    const kpiProfit = document.getElementById("kpiProfit");
+    const kpiReinvest = document.getElementById("kpiReinvest");
+    const cycleTableBody = document.getElementById("cycleTableBody");
+
+    let latestPlansPlainText = "";
+
+    const modelDescriptions = {
+      dangote: "Dangote (besoin essentiel, maîtrise stricte des coûts, intégration progressive et réinvestissement)",
+      adenuga: "Adenuga (volume, accessibilité des services, simplicité d'usage et répétition)",
+      masiyiwa: "Masiyiwa (résilience face aux contraintes terrain, utilité concrète et pragmatisme)"
+    };
+
+    function getFormData() {
+      return {
+        budget: Number(document.getElementById("budget").value || 0),
+        currency: document.getElementById("currency").value,
+        hours: document.getElementById("hours").value,
+        skills: document.getElementById("skills").value.trim(),
+        zone: document.getElementById("zone").value.trim(),
+        model: document.getElementById("model").value,
+        apiKey: document.getElementById("apiKey").value.trim()
+      };
+    }
+
+    function buildCustomSystemPrompt(data) {
+      const principle = modelDescriptions[data.model] || modelDescriptions.dangote;
+      return `Tu es Hakeem AI, stratège pragmatique et ultra-détaillé spécialisé dans la création de projets rentables ancrés dans les réalités africaines (${data.zone}).
+Tu appliques la logique des grands bâtisseurs africains : ${principle}.
+
+CONTEXTE DE L'UTILISATEUR :
+- Budget de départ : ${data.budget} ${data.currency}
+- Disponibilité : ${data.hours}
+- Compétences & outils : ${data.skills}
+- Zone & contraintes : ${data.zone}
+
+RÈGLES OBLIGATOIRES :
+1. Zéro conseil vague ("fais du marketing", "lance un e-commerce") : donne toujours l'offre exacte, le prix indicatif, le canal (WhatsApp, TikTok, terrain, etc.), le mode de paiement (Mobile Money, espèces) et un plan Jour 1 à Jour 7.
+2. Prends en compte le coût de la data, les variations de connexion, la confiance locale et la maîtrise des charges.
+3. Propose toujours comment réinvestir une partie des premiers gains pour faire grandir l'activité sans dette lourde.`;
+    }
+
+    function buildLocalProjects(data) {
+      const c = data.currency;
+      const b = `${data.budget} ${c}`;
+      const principle = modelDescriptions[data.model] || modelDescriptions.dangote;
+
+      const p1Price = c === "$" ? "5 à 10 $" : "2 500 à 5 000 FCFA";
+      const p1Gain = c === "$" ? "30 à 70 $" : "15 000 à 35 000 FCFA";
+
+      const p2Price = c === "$" ? "15 à 40 $" : "10 000 à 25 000 FCFA";
+      const p2Gain = c === "$" ? "45 à 120 $" : "25 000 à 60 000 FCFA";
+
+      return [
+        {
+          title: `1. Kit Express Vente & Visibilité WhatsApp (${p1Price})`,
+          offer: `Création d'un pack prêt à publier (1 visuel clair + texte court de vente WhatsApp + grille prix/commande) pour commerçants, vendeurs en ligne, restauration rapide ou formateurs sur ${data.zone}, en exploitant : ${data.skills}.`,
+          reality: `Paiement via Mobile Money ou espèces, visuels légers pour économiser la data, preuve visuelle immédiate. Applique ${principle} : répondre à un besoin récurrent (vendre chaque semaine) avec presque zéro charge fixe et réinvestir les gains.`,
+          numbers: `Budget départ : ${b} • Temps : ${data.hours} • Estimation prudente sur 2 semaines : ${p1Gain}.`,
+          plan7Days: [
+            "Jour 1 : Créer 3 exemples 'avant / après' concrets (alimentation, mode/accessoires, service/cours).",
+            "Jour 2 : Rédiger l'offre en 5 lignes (prix clair, délai court, retouche incluse).",
+            "Jour 3 : Lister 15 commerçants ou vendeurs actifs sur WhatsApp/TikTok/Facebook ou à proximité.",
+            "Jour 4 : Envoyer un message ciblé avec 1 exemple concret à 10 prospects.",
+            "Jour 5 : Relancer les messages vus sans réponse et livrer 1 à 2 packs test.",
+            "Jour 6 : Demander un retour client et proposer un renouvellement ou pack multiple.",
+            "Jour 7 : Faire le bilan des ventes, corriger le message d'approche et réinvestir une part dans la data."
+          ],
+          risks: [
+            "Impayés / disparition : exiger 50% d'acompte Mobile Money avant livraison finale.",
+            "Coût data / connexion : compresser les images et regrouper les échanges sur créneaux stables.",
+            "Hésitation sur le prix : proposer une offre d'entrée simple pour prouver l'impact."
+          ]
+        },
+        {
+          title: `2. Page Web Légère / Mini-Outil Interactif à Lien WhatsApp (${p2Price})`,
+          offer: `Création d'une page vitrine rapide, catalogue simple, formulaire de commande ou petit jeu/outil interactif connecté à WhatsApp pour boutiques, créateurs, écoles ou événements (${data.zone}), avec ${data.skills}.`,
+          reality: `Permet aux clients de commander ou s'informer via un lien léger sans application lourde ni carte bancaire. Suit ${principle} : forte marge sur le savoir-faire, faible coût d'hébergement/data et réinvestissement progressif dans des outils plus rapides.`,
+          numbers: `Budget départ : ${b} • Temps : ${data.hours} • Estimation prudente sur 3 semaines : ${p2Gain}.`,
+          plan7Days: [
+            "Jour 1 : Construire 1 démo fonctionnelle et légère (ex. catalogue + bouton commande WhatsApp prérempli).",
+            "Jour 2 : Définir une offre claire (périmètre exact, délai de livraison 48h-72h, tarif).",
+            "Jour 3 : Cibler 12 vendeurs en ligne, agences, formateurs ou organisateurs d'événements.",
+            "Jour 4 : Envoyer le lien de démo + courte capture d'écran/vidéo à 6 prospects.",
+            "Jour 5 : Ajuster la démo selon les retours reçus ou faire une démo rapide.",
+            "Jour 6 : Valider la première commande, encaisser l'acompte/solde et mettre en ligne.",
+            "Jour 7 : Récolter un témoignage et cibler le prochain créneau local."
+          ],
+          risks: [
+            "Demandes qui s'allongent : fixer dès le départ le nombre de sections/fonctionnalités incluses.",
+            "Panne ou lenteur réseau : développer/tester localement et alléger le poids des fichiers.",
+            "Manque de confiance : montrer un prototype déjà fonctionnel avant de demander le paiement."
+          ]
+        }
+      ];
+    }
+
+    function renderStructuredProjects(projects, data) {
+      projectsOutput.innerHTML = projects
+        .map(
+          (p) => `
+          <article class="project-item">
+            <h3>${p.title}</h3>
+            <p><strong>Offre :</strong> ${p.offer}</p>
+            <p><strong>Réalité terrain & bâtisseurs :</strong> ${p.reality}</p>
+            <p><strong>Chiffrage :</strong> ${p.numbers}</p>
+            <p><strong>Plan Jour 1 à Jour 7 :</strong></p>
+            <ul>${p.plan7Days.map((step) => `<li>${step}</li>`).join("")}</ul>
+            <p><strong>Risques & parades :</strong></p>
+            <ul>${p.risks.map((r) => `<li>${r}</li>`).join("")}</ul>
+          </article>
+        `
+        )
+        .join("");
+
+      latestPlansPlainText = [
+        `Hakeem AI — Budget : ${data.budget} ${data.currency} | ${data.hours} | ${data.zone}`,
+        ...projects.flatMap((p) => [
+          "",
+          `=== ${p.title} ===`,
+          `Offre : ${p.offer}`,
+          `Réalité terrain & bâtisseurs : ${p.reality}`,
+          `Chiffrage : ${p.numbers}`,
+          "Plan Jour 1 à Jour 7 :",
+          ...p.plan7Days.map((s) => `- ${s}`),
+          "Risques & parades :",
+          ...p.risks.map((r) => `- ${r}`)
+        ])
+      ].join("\n");
+
+      waShareBtn.href = `https://wa.me/?text=${encodeURIComponent(latestPlansPlainText.slice(0, 1500))}`;
+    }
+
+    async function fetchGeminiProjects(data, systemPrompt) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(data.apiKey)}`;
+      const userMessage = `Propose 2 projets concrets et chiffrés adaptés à mon profil (${data.budget} ${data.currency}, ${data.hours}, ${data.skills}, ${data.zone}) avec pour chacun : Offre, Réalité terrain & leçon bâtisseur, Chiffrage, Plan Jour 1 à Jour 7, et Risques & parades.`;
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: "user", parts: [{ text: userMessage }] }]
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`Erreur API (${response.status})`);
+      }
+
+      const json = await response.json();
+      const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) {
+        throw new Error("Réponse vide de l'API");
+      }
+      return text;
+    }
+
+    function formatMarkdownLikeText(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\n/g, "<br>");
+    }
+
+    function updateCalculator(currency) {
+      const price = Math.max(0, Number(unitPriceInput.value || 0));
+      const sales = Math.max(0, Number(salesPerCycleInput.value || 0));
+      const cost = Math.max(0, Number(cycleCostInput.value || 0));
+      const reinvestRate = Math.min(100, Math.max(0, Number(reinvestPctInput.value || 0))) / 100;
+
+      const revenue = price * sales;
+      const profit = revenue - cost;
+      const effectiveProfit = Math.max(0, profit);
+      const reinvestAmt = effectiveProfit * reinvestRate;
+      const pocketAmt = effectiveProfit - reinvestAmt;
+
+      kpiRevenue.textContent = `${revenue.toLocaleString("fr-FR")} ${currency}`;
+      kpiProfit.textContent = `${profit.toLocaleString("fr-FR")} ${currency}`;
+      kpiReinvest.textContent = `${reinvestAmt.toLocaleString("fr-FR")} ${currency}`;
+
+      let cumReinvest = 0;
+      let cumPocket = 0;
+      const rows = [];
+
+      for (let i = 1; i <= 4; i++) {
+        const boostedSales = sales + (reinvestRate >= 0.2 ? (i - 1) : 0);
+        const cycleRev = price * boostedSales;
+        const cycleProf = Math.max(0, cycleRev - cost);
+        const cycleReinv = cycleProf * reinvestRate;
+        const cyclePock = cycleProf - cycleReinv;
+
+        cumReinvest += cycleReinv;
+        cumPocket += cyclePock;
+
+        rows.push(`
+          <tr>
+            <td>Cycle ${i} (${boostedSales} ventes)</td>
+            <td>${cycleProf.toLocaleString("fr-FR")} ${currency}</td>
+            <td>${cycleReinv.toLocaleString("fr-FR")} ${currency} (cumul: ${cumReinvest.toLocaleString("fr-FR")})</td>
+            <td>${cyclePock.toLocaleString("fr-FR")} ${currency} (cumul: ${cumPocket.toLocaleString("fr-FR")})</td>
+          </tr>
+        `);
+      }
+
+      cycleTableBody.innerHTML = rows.join("");
+    }
+
+    async function runAll() {
+      const data = getFormData();
+      const prompt = buildCustomSystemPrompt(data);
+      customPromptBox.value = prompt;
+      updateCalculator(data.currency);
+
+      if (data.apiKey) {
+        statusMsg.textContent = "Hakeem AI génère via l'API Gemini...";
+        try {
+          const aiText = await fetchGeminiProjects(data, prompt);
+          projectsOutput.innerHTML = `<div class="project-item">${formatMarkdownLikeText(aiText)}</div>`;
+          latestPlansPlainText = aiText;
+          waShareBtn.href = `https://wa.me/?text=${encodeURIComponent(aiText.slice(0, 1500))}`;
+          statusMsg.textContent = "Génération Hakeem AI terminée.";
+          return;
+        } catch (err) {
+          statusMsg.textContent = `Clé ou réseau indisponible (${err.message}). Mode local Hakeem AI activé.`;
+        }
+      } else {
+        statusMsg.textContent = "Hakeem AI en mode local instantané (0 FCFA, sans clé API).";
+      }
+
+      const localProjects = buildLocalProjects(data);
+      renderStructuredProjects(localProjects, data);
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runAll();
+    });
+
+    [unitPriceInput, salesPerCycleInput, cycleCostInput, reinvestPctInput, document.getElementById("currency")].forEach(
+      (el) => el.addEventListener("input", () => updateCalculator(document.getElementById("currency").value))
+    );
+
+    copyPromptBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(customPromptBox.value);
+        const prev = copyPromptBtn.textContent;
+        copyPromptBtn.textContent = "Prompt copié !";
+        setTimeout(() => (copyPromptBtn.textContent = prev), 1500);
+      } catch {
+        customPromptBox.select();
+      }
+    });
+
+    copyPlanBtn.addEventListener("click", async () => {
+      if (!latestPlansPlainText) return;
+      try {
+        await navigator.clipboard.writeText(latestPlansPlainText);
+        const prev = copyPlanBtn.textContent;
+        copyPlanBtn.textContent = "Plans copiés !";
+        setTimeout(() => (copyPlanBtn.textContent = prev), 1500);
+      } catch {
+        alert("Sélectionne le texte dans la boîte pour le copier.");
+      }
+    });
+
+    runAll();
+  </script>
+</body>
+</html>
